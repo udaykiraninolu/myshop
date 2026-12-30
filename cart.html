@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop | Cart</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="auth.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+ <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">My<span>Shop</span></a>
+         <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search milk, headphones, snacks..."
+      />
+    </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="category.html">Categories</a>
+             <a href="orders.html">Orders</a>
+            <a href="account.html">Account</a>
+            <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+        </a>
+            <!--<button type="button" class="button button-danger" id="logout-btn">
+                Logout
+            </button>-->
+        </nav>
+    </header>
+
+
+  <!-- MAIN CART SECTION -->
+  <main class="section">
+
+    <h1>Your Shopping Cart</h1>
+    <p>Review your items before placing your order.</p>
+
+    <div class="cart-page-layout">
+
+      <!-- CART PRODUCTS -->
+      <section class="cart-products-section">
+
+        <h2>Cart Items</h2>
+
+        <div id="cart-items">
+          Loading cart...
+        </div>
+
+        <div class="continue-shopping">
+          <a href="index.html">
+            ← Continue Shopping
+          </a>
+        </div>
+
+      </section>
+
+
+      <!-- CART SUMMARY -->
+      <aside class="cart-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span><span id="cart-total">0</span></span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery Charges</span>
+          <span>Calculated at checkout</span>
+        </div>
+
+        <hr>
+
+        <div class="summary-row">
+          <strong>Total Amount</strong>
+          <strong><span id="summary-total">0</span></strong>
+        </div>
+
+        <button
+          class="btn full-width"
+          type="button"
+          onclick="showCheckoutForm()">
+          Proceed to Checkout
+        </button>
+
+      </aside>
+
+    </div>
+
+
+    <!-- CHECKOUT SECTION -->
+    <section
+      id="checkout-section"
+      class="checkout-card"
+      hidden>
+
+      <h2>Delivery Details</h2>
+
+      <p>Please enter your delivery information.</p>
+
+      <form id="checkout-form">
+
+        <label for="customer-name">Full Name</label>
+        <input
+          id="customer-name"
+          name="customerName"
+          type="text"
+          placeholder="Enter your full name"
+          required>
+
+
+        <label for="customer-phone">Mobile Number</label>
+        <input
+          id="customer-phone"
+          name="customerPhone"
+          type="tel"
+          placeholder="Enter 10-digit mobile number"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          required>
+
+
+        <label for="customer-email">Email (optional)</label>
+        <input
+          id="customer-email"
+          name="customerEmail"
+          type="email"
+          placeholder="Enter your email">
+
+
+        <label for="house">House / Flat Number</label>
+        <input
+          id="house"
+          name="house"
+          type="text"
+          placeholder="House or flat number"
+          required>
+
+
+        <label for="street">Street / Area</label>
+        <input
+          id="street"
+          name="street"
+          type="text"
+          placeholder="Enter street or area"
+          required>
+
+
+        <label for="landmark">Landmark</label>
+        <input
+          id="landmark"
+          name="landmark"
+          type="text"
+          placeholder="Nearby landmark">
+
+
+        <label for="city">City</label>
+        <input
+          id="city"
+          name="city"
+          type="text"
+          placeholder="Enter city"
+          required>
+
+
+        <label for="state">State</label>
+        <input
+          id="state"
+          name="state"
+          type="text"
+          placeholder="Enter state"
+          required>
+
+
+        <label for="pincode">Pincode</label>
+        <input
+          id="pincode"
+          name="pincode"
+          type="text"
+          placeholder="Enter 6-digit pincode"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          required>
+
+
+        <label for="instructions">Delivery Instructions</label>
+        <textarea
+          id="instructions"
+          name="instructions"
+          rows="3"
+          placeholder="Any special delivery instructions?"></textarea>
+
+
+        <p id="checkout-message" class="message"></p>
+
+
+        <div class="checkout-actions">
+
+          <button
+            type="button"
+            class="btn"
+            onclick="document.getElementById('checkout-section').hidden = true">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn full-width"
+            id="confirm-order-btn">
+            Place Order
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 MyShop. All rights reserved.</p>
+  </footer>
+
+
+  <!-- SUMMARY TOTAL SYNC -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const cartTotal = document.getElementById("cart-total");
+      const summaryTotal = document.getElementById("summary-total");
+
+      if (cartTotal && summaryTotal) {
+
+        const observer = new MutationObserver(function () {
+          summaryTotal.textContent = cartTotal.textContent;
+        });
+
+        observer.observe(cartTotal, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
+
+        summaryTotal.textContent = cartTotal.textContent;
+      }
+
+    });
+  </script>
+
+</body>
+</html>

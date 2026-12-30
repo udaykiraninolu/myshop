@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop | Categories</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="auth.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+<!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">My<span>Shop</span></a>
+         <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search milk, headphones, snacks..."
+      />
+    </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="category.html">Categories</a>
+             <a href="orders.html">Orders</a>
+            <a href="account.html">Account</a>
+            <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+        </a>
+            <!--<button type="button" class="button button-danger" id="logout-btn">
+                Logout
+            </button>-->
+        </nav>
+    </header>
+    <!-- CATEGORY PAGE -->
+    <main class="category-page">
+
+        <section class="section">
+
+            <h1>Shop by Category</h1>
+
+            <p>
+                Explore our products and find everything you need.
+            </p>
+
+            <!-- CATEGORY FILTER --><!-- CATEGORY FILTER BUTTONS -->
+<div class="category-filter">
+
+    <button class="category-btn active" data-category="all">
+        All Categories
+    </button>
+
+    <button class="category-btn" data-category="Fruits & Vegetables">
+        Fruits & Vegetables
+    </button>
+
+    <button class="category-btn" data-category="Dairy, Bread & Eggs">
+        Dairy, Bread & Eggs
+    </button>
+
+    <button class="category-btn" data-category="Oils & Masalas">
+        Oils & Masalas
+    </button>
+
+    <button class="category-btn" data-category="Rice, Atta & Dal">
+        Rice, Atta & Dal
+    </button>
+
+    <button class="category-btn" data-category="Snacks & Beverages">
+        Snacks & Beverages
+    </button>
+
+    <button class="category-btn" data-category="Personal Care">
+        Personal Care
+    </button>
+
+    <button class="category-btn" data-category="Cleaning & Household">
+        Cleaning & Household
+    </button>
+
+    <button class="category-btn" data-category="Frozen Food">
+        Frozen Food
+    </button>
+
+    <button class="category-btn" data-category="Electronics">
+        Electronics
+    </button>
+
+    <button class="category-btn" data-category="Grocery">
+        Grocery
+    </button>
+
+    <button class="category-btn" data-category="Fashion">
+        Fashion
+    </button>
+
+    <button class="category-btn" data-category="Home">
+        Home & Kitchen
+    </button>
+
+    <button class="category-btn" data-category="Beauty">
+        Beauty
+    </button>
+
+</div>
+            <!-- PRODUCTS -->
+           <div id="product-list" class="category-product-grid">
+            <p>Loading products...</p>
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 MyShop. All rights reserved.
+        </p>
+    </footer>
+
+
+</body>
+</html>

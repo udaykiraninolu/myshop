@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+   <header class="navbar">
+        <a href="index.html" class="logo">My<span>Shop</span></a>
+         <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search milk, headphones, snacks..."
+      />
+    </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="category.html">Categories</a>
+             <a href="orders.html">Orders</a>
+            <a href="account.html">Account</a>
+            <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+        </a>
+           <!---- <button type="button" class="button button-danger" id="logout-btn">
+                Logout
+            </button>-->
+        </nav>
+    </header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Welcome to MyShop</h1>
+      <p>Everything you need, all in one place.</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <h2>Featured Products</h2>
+    <p>Explore our latest products.</p>
+
+    <div id="product-list" class="product-grid">
+        <p>Loading products...</p>
+    </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 MyShop. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

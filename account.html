@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop | My Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+   <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">My<span>Shop</span></a>
+         <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search milk, headphones, snacks..."
+      />
+    </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="category.html">Categories</a>
+             <a href="orders.html">Orders</a>
+            <a href="account.html">Account</a>
+            <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+        </a>
+            <button type="button" class="button button-danger" id="logout-btn">
+                Logout
+            </button>
+        </nav>
+    </header>
+    <main class="container">
+
+        <div class="page-heading">
+            <h1>My Account</h1>
+            <p>Manage your MyShop account and dashboard.</p>
+        </div>
+
+        <!-- COMMON ACCOUNT DETAILS -->
+        <section class="card">
+            <h2>Account Information</h2>
+
+            <div class="account-details">
+                <div class="detail">
+                    <small>Full Name</small>
+                    <strong id="account-name">Loading...</strong>
+                </div>
+
+                <div class="detail">
+                    <small>Email / Mobile</small>
+                    <strong id="account-email">Loading...</strong>
+                </div>
+
+                <div class="detail">
+                    <small>Phone</small>
+                    <strong id="account-phone">Not available</strong>
+                </div>
+
+                <div class="detail">
+                    <small>Account Role</small>
+                    <strong id="account-role">Loading...</strong>
+                </div>
+            </div>
+
+            <p id="account-message" class="message" aria-live="polite"></p>
+        </section>
+
+        <!-- CUSTOMER DASHBOARD -->
+        <section id="customer-panel" hidden>
+
+            <div class="page-heading">
+                <h1>Welcome to MyShop!</h1>
+                <p>Explore products and manage your shopping.</p>
+            </div>
+
+            <section class="card">
+                <h2>Customer Dashboard</h2>
+
+                <div class="customer-links">
+                    <a href="index.html" class="button">Continue Shopping</a>
+                    <a href="category.html" class="button button-secondary">
+                        Browse Categories
+                    </a>
+                    <a href="cart.html" class="button button-secondary">
+                        My Cart
+                    </a>
+                    <a href="orders.html" class="button button-secondary">
+                        My Orders
+                    </a>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="admin-panel" hidden>
+
+            <div class="page-heading">
+                <h1>Admin Dashboard</h1>
+                <p>Welcome, <strong id="admin-name">Administrator</strong>.</p>
+            </div>
+
+            <p id="admin-message" class="message" aria-live="polite"></p>
+
+            <!-- DASHBOARD STATISTICS -->
+            <div class="dashboard-grid">
+
+                <div class="stat-card">
+                    <p>Total Products</p>
+                    <h3 id="total-products">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Customers</p>
+                    <h3 id="total-customers">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Orders</p>
+                    <h3 id="total-orders">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Revenue</p>
+                    <h3 id="total-revenue">₹0</h3>
+                </div>
+
+            </div>
+
+            <!-- ADD PRODUCT -->
+            <section class="card">
+                <h2>Add New Product</h2>
+
+                <form id="product-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="product-name">Product Name</label>
+                            <input
+                                type="text"
+                                id="product-name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-category">Category</label>
+                            <input
+                                type="text"
+                                id="product-category"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-price">Price (₹)</label>
+                            <input
+                                type="number"
+                                id="product-price"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-stock">Stock</label>
+                            <input
+                                type="number"
+                                id="product-stock"
+                                min="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-image">Product Image URL</label>
+                            <input
+                                type="url"
+                                id="product-image"
+                                placeholder="https://example.com/image.jpg"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-icon">Product Icon</label>
+                            <input
+                                type="text"
+                                id="product-icon"
+                                placeholder="Example: 🛒"
+                            >
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="product-description">Description</label>
+                            <textarea
+                                id="product-description"
+                                placeholder="Enter product description"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <button type="submit" class="button">
+                                Add Product
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section class="card">
+                <h2>Manage Products</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="admin-products">
+                            <tr>
+                                <td colspan="5">Loading products...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="card">
+                <h2>Manage Orders</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="admin-orders">
+                            <tr>
+                                <td colspan="4">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- CUSTOMERS -->
+            <section class="card">
+                <h2>Manage Customers</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email / Mobile</th>
+                                <th>Phone</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="admin-customers">
+                            <tr>
+                                <td colspan="4">Loading customers...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- LOGIN HISTORY -->
+            <section class="card">
+                <h2>Login History</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Login Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="login-history">
+                            <tr>
+                                <td colspan="5">Loading login history...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- AUTHENTICATION SCRIPT -->
+    <script src="auth.js"></script>
+
+    <!-- ACCOUNT DASHBOARD SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", initializeAccount);
+
+        async function initializeAccount() {
+            const message = document.getElementById("account-message");
+
+            try {
+                // Verify login with backend
+                const user = await verifyLogin();
+
+                if (!user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                // Display account details
+                document.getElementById("account-name").textContent =
+                    user.name || "Customer";
+
+                document.getElementById("account-email").textContent =
+                    user.identifier || user.email || "Not available";
+
+                document.getElementById("account-phone").textContent =
+                    user.phone || "Not available";
+
+                document.getElementById("account-role").textContent =
+                    user.role || "customer";
+
+                // Display correct dashboard
+                if (user.role === "admin") {
+
+                    document.getElementById("admin-panel").hidden = false;
+                    document.getElementById("customer-panel").hidden = true;
+
+                    await initializeAdminDashboard(user);
+
+                } else {
+
+                    document.getElementById("admin-panel").hidden = true;
+                    document.getElementById("customer-panel").hidden = false;
+
+                }
+
+                message.textContent = "Account loaded successfully.";
+
+            } catch (error) {
+                console.error("Account initialization error:", error);
+                message.textContent = error.message;
+            }
+        }
+
+        // =====================================
+        // LOAD ADMIN DASHBOARD
+        // =====================================
+
+        async function initializeAdminDashboard(user) {
+
+            document.getElementById("admin-name").textContent =
+                user.name || "Administrator";
+
+            // Load admin.js only for admin users
+            await new Promise((resolve, reject) => {
+
+                // Avoid loading it more than once
+                if (window.adminScriptLoaded) {
+                    resolve();
+                    return;
+                }
+
+                const script = document.createElement("script");
+
+                script.src = "admin.js";
+
+                script.onload = () => {
+                    window.adminScriptLoaded = true;
+                    resolve();
+                };
+
+                script.onerror = () => {
+                    reject(new Error("Unable to load admin.js. Check the file path."));
+                };
+
+                document.body.appendChild(script);
+            });
+
+            // Verify admin permission
+            const authorized = await checkAdminAccess();
+
+            if (!authorized) {
+                throw new Error("Admin access denied.");
+            }
+
+            // Load dashboard data
+            await Promise.all([
+                loadAdminSummary(),
+                loadAdminProducts(),
+                loadAdminOrders(),
+                loadAdminCustomers(),
+                loadAdminLoginHistory()
+            ]);
+
+            // Connect add-product form
+            const productForm = document.getElementById("product-form");
+
+            if (productForm && !productForm.dataset.listenerAttached) {
+                productForm.addEventListener("submit", addAdminProduct);
+                productForm.dataset.listenerAttached = "true";
+            }
+        }
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        document.getElementById("logout-btn").addEventListener("click", () => {
+            logout();
+        });
+    </script>
+
+</body>
+</html> 

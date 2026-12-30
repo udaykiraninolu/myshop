@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+     <header class="navbar">
+        <a href="index.html" class="logo">My<span>Shop</span></a>
+         <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search milk, headphones, snacks..."
+      />
+    </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="category.html">Categories</a>
+             <a href="orders.html">Orders</a>
+            <a href="account.html">Account</a>
+             <a href="login.html" class="nav-link">Login</a>
+            <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        </nav>
+    </header>
+    <!---- <header class="navbar">
+
+    <a href="index.html" class="logo">
+      My<span>Shop</span>
+    </a>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search milk, headphones, snacks..."
+      />
+    </div>
+
+    <nav class="nav-actions">
+      <a href="category.html" class="nav-link">Categories</a>
+      <a href="orders.html" class="nav-link">Orders</a>
+      <a href="account.html" class="nav-link">Account</a>
+      <a href="login.html" class="nav-link">Login</a>
+
+      <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+    </nav>
+
+  </header>-->
+
+<body>
+
+    <!-- LOGIN SECTION -->
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <!-- HEADING -->
+            <h1 id="auth-title">Welcome Back</h1>
+
+            <p id="auth-subtitle">
+                Login to your MyShop account
+            </p>
+
+            <!-- LOGIN / SIGNUP TABS -->
+            <div class="auth-tabs">
+
+                <button
+                    type="button"
+                    id="tab-login"
+                    class="active">
+                    Login
+                </button>
+
+                <button
+                    type="button"
+                    id="tab-signup">
+                    Sign Up
+                </button>
+
+            </div>
+
+            <!-- AUTHENTICATION FORM -->
+            <form id="auth-form">
+
+                <!-- NAME FIELD (SIGNUP ONLY) -->
+                <div id="name-group" hidden>
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        minlength="2">
+
+                </div>
+
+                <!-- EMAIL / MOBILE -->
+                <div class="form-group">
+
+                    <label for="identifier">
+                        Email or Mobile Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="identifier"
+                        name="identifier"
+                        placeholder="Enter email or mobile number"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        minlength="8"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+                <!-- MESSAGE -->
+                <p
+                    id="auth-message"
+                    class="message"
+                    role="alert"
+                    aria-live="polite">
+                </p>
+
+                <!-- SUBMIT BUTTON -->
+                <button
+                    type="submit"
+                    id="auth-submit"
+                    class="btn full-width">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <!-- FOOTER -->
+            <div class="auth-footer">
+
+                <p>
+                    By continuing, you agree to use MyShop responsibly.
+                </p>
+
+                <a href="index.html">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

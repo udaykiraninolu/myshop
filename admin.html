@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop | Admin Dashboard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #1f2937;
+    }
+
+    /* TOP NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #111827;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-actions .nav-link {
+      color: #374151;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .nav-actions .nav-link:hover {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    /* LAYOUT */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 59px);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 245px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-right: 1px solid #e5e7eb;
+      padding: 25px 18px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0 10px 30px;
+      color: #1f2937;
+    }
+
+    .brand span {
+      color: #2563eb;
+    }
+
+    .nav-label {
+      color: #9ca3af;
+      font-size: 12px;
+      margin: 20px 12px 10px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .sidebar .nav-link {
+      display: block;
+      padding: 12px 14px;
+      color: #4b5563;
+      text-decoration: none;
+      border-radius: 8px;
+      margin: 4px 0;
+      cursor: pointer;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: #eff6ff;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .logout {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #dc2626;
+      margin-top: 16px;
+    }
+
+    .logout:hover {
+      background: #fee2e2;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+
+    .topbar h1 {
+      font-size: 27px;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .profile {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 17px;
+      font-weight: 600;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 10px 0 18px;
+      font-size: 14px;
+    }
+
+    /* SUMMARY CARDS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card,
+    .panel {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .stat-card p {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card h2 {
+      font-size: 28px;
+      color: #111827;
+    }
+
+    /* HORIZONTAL DASHBOARD TABS */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 24px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .admin-tab {
+      padding: 12px 20px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #374151;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .admin-tab:hover {
+      background: #eff6ff;
+      color: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .admin-tab.active,
+    .admin-tab[aria-selected="true"] {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    /* DASHBOARD SECTIONS */
+    .panel {
+      margin-bottom: 25px;
+      scroll-margin-top: 20px;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .panel-heading h2 {
+      font-size: 19px;
+    }
+
+    /* FORMS */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      background: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #2563eb;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    /* BUTTONS */
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .primary-btn {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .secondary-btn {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+
+    .danger-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .small-btn {
+      padding: 7px 10px;
+      margin: 2px;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 12px;
+      border-bottom: 1px solid #edf0f4;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      color: #6b7280;
+      background: #f9fafb;
+      font-weight: 700;
+    }
+
+    tbody tr:hover {
+      background: #fafbff;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      background: #e5e7eb;
+    }
+
+    .section-note {
+      color: #6b7280;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 950px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        max-width: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 15px;
+      }
+
+      .brand {
+        margin: 5px 8px 15px;
+      }
+
+      .sidebar .nav-link {
+        display: inline-block;
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .logout {
+        width: auto;
+        margin: 0;
+      }
+
+      .main {
+        padding: 17px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar h1 {
+        font-size: 23px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card h2 {
+        font-size: 23px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .admin-tabs {
+        gap: 8px;
+      }
+
+      .admin-tab {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOP NAVBAR -->
+   <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">My<span>Shop</span></a>
+         <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search milk, headphones, snacks..."
+      />
+    </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="category.html">Categories</a>
+             <a href="orders.html">Orders</a>
+            <a href="account.html">Account</a>
+            <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+        </a>
+           <!----<button type="button" class="button button-danger" id="logout-btn">
+                Logout
+            </button>-->
+        </nav>
+    </header>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Admin sidebar">
+      <div class="brand">My<span>Shop</span></div>
+
+      <nav aria-label="Main menu">
+        <div class="nav-label">Main menu</div>
+        <a class="nav-link active" href="#dashboard" aria-current="page">Dashboard</a>
+        <a class="nav-link" href="#products-section">Products</a>
+        <a class="nav-link" href="#orders-section">Orders</a>
+        <a class="nav-link" href="#customers-section">Customers</a>
+        <a class="nav-link" href="#history-section">Login History</a>
+      </nav>
+
+      <nav aria-label="Store">
+        <div class="nav-label">Store</div>
+        <a class="nav-link" href="index.html">Visit Store</a>
+        <button type="button" id="admin-logout" class="logout">Logout</button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" aria-labelledby="dashboard-title">
+      <!-- TOPBAR -->
+      <header class="topbar" id="dashboard">
+        <div>
+          <h1 id="dashboard-title">Admin Dashboard</h1>
+          <p class="muted">Manage your MyShop store and database.</p>
+        </div>
+
+        <div class="profile">
+          Admin: <span id="admin-name" aria-live="polite">Loading...</span>
+        </div>
+      </header>
+
+      <div id="admin-message" class="message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- SUMMARY CARDS -->
+      <section class="stats" aria-label="Dashboard summary">
+        <div class="stat-card">
+          <p>Total Products</p>
+          <h2 id="total-products">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Total Customers</p>
+          <h2 id="total-customers">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Total Orders</p>
+          <h2 id="total-orders">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Total Revenue</p>
+          <h2 id="total-revenue">₹0</h2>
+        </div>
+      </section>
+
+      <!-- FOUR DASHBOARD TABS -->
+      <div class="admin-tabs" role="tablist" aria-label="Admin dashboard sections">
+        <button
+          type="button"
+          role="tab"
+          id="tab-products"
+          class="admin-tab active"
+          aria-selected="true"
+          aria-controls="products-section"
+          tabindex="0"
+          data-section="products-section"
+        >
+          Product Management
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-orders"
+          class="admin-tab"
+          aria-selected="false"
+          aria-controls="orders-section"
+          tabindex="-1"
+          data-section="orders-section"
+        >
+          Order Management
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-customers"
+          class="admin-tab"
+          aria-selected="false"
+          aria-controls="customers-section"
+          tabindex="-1"
+          data-section="customers-section"
+        >
+          Registered Customers
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-history"
+          class="admin-tab"
+          aria-selected="false"
+          aria-controls="history-section"
+          tabindex="-1"
+          data-section="history-section"
+        >
+          Login History
+        </button>
+      </div>
+
+      <!-- PRODUCTS -->
+      <section
+        class="panel"
+        id="products-section"
+        role="tabpanel"
+        aria-labelledby="tab-products"
+        tabindex="0"
+      >
+        <div class="panel-heading">
+          <div>
+            <h2>Product Management</h2>
+            <p class="section-note">Add and manage products stored in MongoDB.</p>
+          </div>
+        </div>
+
+        <form id="product-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="product-name">Product Name *</label>
+              <input id="product-name" type="text" required>
+            </div>
+
+            <div class="field">
+              <label for="product-category">Category</label>
+              <input id="product-category" type="text" placeholder="Electronics">
+            </div>
+
+            <div class="field">
+              <label for="product-price">Price (₹) *</label>
+              <input id="product-price" type="number" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+              <label for="product-stock">Stock *</label>
+              <input id="product-stock" type="number" min="0" step="1" required>
+            </div>
+
+            <div class="field">
+              <label for="product-image">Image URL</label>
+              <input id="product-image" type="url" placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="field">
+              <label for="product-icon">Product Icon</label>
+              <input id="product-icon" type="text" placeholder="🛍️">
+            </div>
+
+            <div class="field full">
+              <label for="product-description">Description</label>
+              <textarea id="product-description"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn" style="margin-top:15px">
+            Add Product
+          </button>
+        </form>
+
+        <div class="panel-heading" style="margin-top:30px">
+          <h2>All Products</h2>
+          <button class="secondary-btn" type="button" onclick="loadAdminProducts()">
+            Refresh
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products">
+              <tr>
+                <td colspan="5">Loading products...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section
+        class="panel"
+        id="orders-section"
+        role="tabpanel"
+        aria-labelledby="tab-orders"
+        tabindex="0"
+        hidden
+      >
+        <div class="panel-heading">
+          <div>
+            <h2>Order Management</h2>
+            <p class="section-note">View orders and update their delivery status.</p>
+          </div>
+          <button class="secondary-btn" type="button" onclick="loadAdminOrders()">
+            Refresh
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders">
+              <tr>
+                <td colspan="4">Loading orders...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section
+        class="panel"
+        id="customers-section"
+        role="tabpanel"
+        aria-labelledby="tab-customers"
+        tabindex="0"
+        hidden
+      >
+        <div class="panel-heading">
+          <div>
+            <h2>Registered Customers</h2>
+            <p class="section-note">Customer accounts retrieved from MongoDB.</p>
+          </div>
+          <button class="secondary-btn" type="button" onclick="loadAdminCustomers()">
+            Refresh
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email / Mobile</th>
+                <th>Phone</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="admin-customers">
+              <tr>
+                <td colspan="4">Loading customers...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LOGIN HISTORY -->
+      <section
+        class="panel"
+        id="history-section"
+        role="tabpanel"
+        aria-labelledby="tab-history"
+        tabindex="0"
+        hidden
+      >
+        <div class="panel-heading">
+          <div>
+            <h2>Login History</h2>
+            <p class="section-note">Recent login attempts recorded by the backend.</p>
+          </div>
+          <button class="secondary-btn" type="button" onclick="loadAdminLoginHistory()">
+            Refresh
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email / Mobile</th>
+                <th>Role</th>
+                <th>Login Status</th>
+                <th>Date &amp; Time</th>
+              </tr>
+            </thead>
+            <tbody id="login-history">
+              <tr>
+                <td colspan="5">Loading login history...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
