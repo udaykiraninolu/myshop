@@ -401,7 +401,57 @@ async function addProductToCart(productId) {
             badge.textContent = count;
         });
     }
+    //=======================================
+    // 7.1 cart summary                      
+    //=======================================
+  (function enforceDeliveryRule() {
+  const summary = document.querySelector(".order-summary") || document.body;
 
+  function applyRule() {
+    const rows = document.querySelectorAll(".summary-row");
+    let subtotalEl, deliveryEl, totalEl;
+
+    rows.forEach((row) => {
+      const label = row.textContent.toLowerCase();
+      const val = row.querySelector("span:last-child, strong:last-child");
+      if (!val) return;
+      if (label.includes("subtotal")) subtotalEl = val;
+      if (label.includes("delivery")) deliveryEl = val;
+      if (label.includes("total amount")) totalEl = val;
+    });
+
+    if (!subtotalEl || !deliveryEl || !totalEl) return;
+
+    const subtotal = parseFloat(subtotalEl.textContent.replace(/[^0-9.]/g, "")) || 0;
+    const delivery = subtotal === 0 || subtotal >= 500 ? 0 : 99;
+    const total = subtotal + delivery;
+
+    const fmt = (n) => `₹${n.toFixed(2)}`;
+    if (deliveryEl.textContent.trim() !== fmt(delivery)) deliveryEl.textContent = fmt(delivery);
+    if (totalEl.textContent.trim() !== fmt(total)) totalEl.textContent = fmt(total);
+  }
+
+  document.addEventListener("DOMContentLoaded", applyRule);
+  new MutationObserver(applyRule).observe(summary, { childList: true, subtree: true, characterData: true });
+  applyRule();
+})();
+    //=======================================
+    // 7.2 search filter for category and products
+    //=======================================
+ const searchInput = document.getElementById("search-input");
+
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    // Replace ".product-card" with the exact class name of your card <div>
+    const productCards = document.querySelectorAll(".product-card");
+
+    productCards.forEach((card) => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(query) ? "" : "none";
+    });
+  });
+}
     // ======================================
     // 8. DISPLAY CART ITEMS
     // ======================================
